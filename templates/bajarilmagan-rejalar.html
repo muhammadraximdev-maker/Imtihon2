@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bajarilmagan rejalar</title>
+</head>
+<body>
+
+<h1>Bajarilmagan rejalar ro‘yxati</h1>
+
+{% if talaba %}
+    <h2>{{ talaba.ism }} ning rejalari</h2>
+{% endif %}
+
+<p><a href="/reja/add/">Yangi reja qo‘shish</a></p>
+
+{% for r in rejalar %}
+    <p>
+        {{ r.sarlavha }} |
+        {{ r.batafsil }} |
+        {{ r.sana }} |
+        {{ r.student.ism }} |
+        {% if r.bajarildi %}
+            Bajarilgan
+        {% else %}
+            Bajarilmagan
+        {% endif %}
+        | <a href="/reja/delete/{{ r.id }}/">O‘chirish</a>
+    </p>
+{% empty %}
+    <p>Reja yo‘q</p>
+{% endfor %}
+
+</body>
+</html>

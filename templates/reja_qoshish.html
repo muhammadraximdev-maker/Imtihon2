@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yangi reja qo‘shish</title>
+</head>
+<body>
+
+<h1>Yangi reja qo‘shish</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Sarlavha:</label><br>
+        <input type="text" name="sarlavha">
+    </p>
+
+    <p>
+        <label>Batafsil:</label><br>
+        <textarea name="batafsil"></textarea>
+    </p>
+
+    <p>
+        <label>Sana:</label><br>
+        <input type="date" name="sana">
+    </p>
+
+    <p>
+        <label>Student:</label><br>
+        <select name="student">
+            {% for s in studentlar %}
+                <option value="{{ s.id }}">{{ s.ism }}</option>
+            {% endfor %}
+        </select>
+    </p>
+
+    <p>
+        <label>Bajarildi:</label>
+        <input type="checkbox" name="bajarildi">
+    </p>
+
+    <button type="submit">Saqlash</button>
+</form>
+
+</body>
+</html>

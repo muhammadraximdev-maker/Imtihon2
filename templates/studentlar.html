@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Studentlar</title>
+</head>
+<body>
+
+<h1>Studentlar ro‘yxati</h1>
+
+{% for s in studentlar %}
+    <p>
+        {{ s.ism }} - {{ s.yosh }} yosh - {{ s.kurs }} kurs
+        <a href="/talaba/{{ s.id }}/rejalar/"</a>
+        <button> Rejalari</button>
+
+
+    </p>
+{% empty %}
+    <p>Student yo‘q</p>
+{% endfor %}
+
+</body>
+</html>
